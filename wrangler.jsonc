@@ -1,10 +1,12 @@
 {
   "name": "hindu-ai",
-  "compatibility_date": "2025-10-08",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-27",
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS"
   },
-  "observability": {
-    "enabled": true
+  "ai": {
+    "binding": "AI"
   }
 }
