@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -13,19 +14,24 @@
 <div id="chat">
   <div id="messages">नमस्ते! अपना सवाल पूछिए। 🙏</div>
   <input id="question" placeholder="अपना सवाल लिखें...">
-  <button onclick="sendMessage()">पूछें</button>
+  <button id="send" onclick="sendMessage()">पूछें</button>
 </div>
 
 <script>
 async function sendMessage() {
   const input = document.getElementById("question");
   const messages = document.getElementById("messages");
+  const button = document.getElementById("send");
   const question = input.value.trim();
 
   if (!question) return;
 
-  messages.innerHTML += "<p><b>आप:</b> " + question + "</p>";
+  const userLine = document.createElement("p");
+  userLine.textContent = "आप: " + question;
+  messages.appendChild(userLine);
+
   input.value = "";
+  button.disabled = true;
 
   const loading = document.createElement("p");
   loading.textContent = "Hindu AI जवाब दे रहा है...";
@@ -39,10 +45,20 @@ async function sendMessage() {
     });
 
     const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Server Error: " + response.status);
+    }
+
+    const answer = data.response || data.result?.response;
+
     loading.textContent = "🙏 Hindu AI: " +
-      (data.response || data.result?.response || data.error || "जवाब नहीं मिला।");
+      (answer || JSON.stringify(data));
+
   } catch (error) {
-    loading.textContent = "कनेक्शन में समस्या है।";
+    loading.textContent = "त्रुटि: " + error.message;
+  } finally {
+    button.disabled = false;
   }
 }
 </script>
